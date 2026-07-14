@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReviShare | Study Smarter</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+
+    <nav>
+
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='revitext.png') }}">
+        </a>
+
+        <div class="nav-links">
+
+            <ul>
+                    <li><a href="/">Home</a></li>
+
+                    <li><a href="/browse">Browse</a></li>
+
+                    <li><a href="/upload">Upload</a></li>
+
+                    <li><a href="/about">About</a></li>
+            </ul>
+
+        </div>
+
+        <div class="right-nav">
+
+            <input type="search" placeholder="Search notes...">
+
+            {% if session.get("user_id") %}
+
+            <div class="profile-menu">
+
+                <img
+                    src="{{ url_for('static', filename='profile.png') }}"
+                    class="profile-pic"
+                    id="profileBtn"
+                >
+
+                <div class="dropdown" id="dropdown">
+
+                    <div class="user-info">
+
+                        <strong>{{ session["full_name"] }}</strong>
+
+                        <p>{{ session["branch"] }}</p>
+
+                        <p>{{ session["semester"] }}</p>
+
+                    </div>
+
+                    <hr>
+
+                    <a href="/profile">My Profile</a>
+
+                    <a href="/myuploads">My Uploads</a>
+
+                    <a href="/bookmarks">Bookmarks</a>
+
+                    <a href="/settings">Settings</a>
+
+                    <a href="/logout">Logout</a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <a href="/login" class="login-btn">
+
+                Login
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <h1>
+            Study <span>Smarter</span>,<br>
+            Share Better.
+        </h1>
+
+        <p>
+            Find notes, previous year question papers and study resources
+            shared by students across your college.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/browse" class="primary-btn">Browse Notes</a>
+
+            <a href="/upload" class="secondary-btn">Upload Notes</a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="preview-card">
+
+            <h3>Latest Uploads</h3>
+
+            <div class="preview-note">
+                <span>DBMS Notes</span>
+                <span class="pdf">PDF</span>
+            </div>
+
+            <div class="preview-note">
+                <span>Python PYQs</span>
+                <span class="pdf">PDF</span>
+            </div>
+
+            <div class="preview-note">
+                <span>Operating Systems</span>
+                <span class="pdf">PDF</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="subjects">
+
+    <h2>Featured Subjects</h2>
+
+    <div class="subject-grid">
+
+        <div class="subject-card">
+            <h3>Database Management Systems</h3>
+            <p>128 Notes</p>
+        </div>
+
+        <div class="subject-card">
+            <h3>Operating Systems</h3>
+            <p>94 Notes</p>
+        </div>
+
+        <div class="subject-card">
+            <h3>Python Programming</h3>
+            <p>156 Notes</p>
+        </div>
+
+        <div class="subject-card">
+            <h3>Computer Networks</h3>
+            <p>82 Notes</p>
+        </div>
+
+    </div>
+
+</section>
+<section class="how-it-works">
+
+    <h2>How ReviShare Works</h2>
+
+    <div class="steps">
+
+        <div class="step-card">
+            <h3>Upload</h3>
+            <p>Upload notes, PYQs and study materials.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>Earn Points</h3>
+            <p>Every approved upload rewards you with points.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>Help Others</h3>
+            <p>Make studying easier for students in your college.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h2>ReviShare</h2>
+
+            <p>
+                Share notes, previous year papers and study resources
+                with your college community.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="/">Home</a>
+            <a href="/browse">Browse</a>
+            <a href="/upload">Upload</a>
+            <a href="/about">About</a>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 ReviShare. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

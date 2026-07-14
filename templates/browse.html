@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Browse | ReviShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+
+    <nav>
+
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='revitext.png') }}">
+        </a>
+
+        <div class="nav-links">
+
+            <ul>
+
+                <li><a href="/">Home</a></li>
+
+                <li><a href="/browse">Browse</a></li>
+
+                <li><a href="/upload">Upload</a></li>
+
+                <li><a href="/about">About</a></li>
+
+            </ul>
+
+        </div>
+
+        <div class="right-nav">
+
+            <input type="search" placeholder="Search notes...">
+
+            {% if session.get("user_id") %}
+
+            <div class="profile-menu">
+
+                <img
+                    src="{{ url_for('static', filename='profile.png') }}"
+                    class="profile-pic"
+                    id="profileBtn"
+                >
+
+                <div class="dropdown" id="dropdown">
+
+                    <div class="user-info">
+
+                        <strong>{{ session["full_name"] }}</strong>
+
+                        <p>{{ session["branch"] }}</p>
+
+                        <p>{{ session["semester"] }}</p>
+
+                    </div>
+
+                    <hr>
+
+                    <a href="/profile">My Profile</a>
+
+                    <a href="/myuploads">My Uploads</a>
+
+                    <a href="/bookmarks">Bookmarks</a>
+
+                    <a href="/settings">Settings</a>
+
+                    <a href="/logout">Logout</a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <a href="/login" class="login-btn">
+
+                Login
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+</header>
+<main>
+
+    <section class="browse-header">
+
+        <h1>Browse Resources</h1>
+        
+        <p>
+            Find notes, previous year question papers,
+            PT-1 and PT-2 papers uploaded by students.
+        </p>
+
+    </section>
+
+    <section class="filters">
+
+        <input type="search" placeholder="Search resources...">
+
+        <select>
+
+            <option>Branch</option>
+            <option>Computer Engineering</option>
+            <option>Information Technology</option>
+            <option>Electronics</option>
+            <option>Mechanical</option>
+                
+        </select>
+
+        <select>
+
+            <option>Semester</option>
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+            <option>Semester 3</option>
+            <option>Semester 4</option>
+            <option>Semester 5</option>
+            <option>Semester 6</option>
+
+        </select>
+
+        <select>
+
+            <option>Subject</option>
+            <option>Database Management Systems</option>
+            <option>Python Programming</option>
+            <option>Operating Systems</option>
+            <option>Computer Networks</option>
+
+        </select>
+
+        <select>
+
+            <option>Resource Type</option>
+            <option>Notes</option>
+            <option>PYQ</option>
+            <option>PT-1</option>
+            <option>PT-2</option>
+            <option>Previous Year Question Paper</option>
+            <option>Practice Papers</option>
+
+        </select>
+        
+    </section>
+
+    <section class="resource-list">
+
+        <h2>Available Resources</h2>
+
+        <div class="resource-card">
+
+            <div class="resource-info">
+
+                <h3>Database Management Systems</h3>
+
+                <p><strong>Semester:</strong> 4</p>
+
+                <p><strong>Type:</strong> Notes</p>
+
+                <p><strong>Uploaded By:</strong> Rahul Patil</p>
+
+                <p><strong>Pages:</strong> 48</p>
+
+                <p><strong>Description:</strong> Unit 1 to Unit 5 handwritten notes with important questions.</p>
+
+            </div>
+
+            <div class="resource-actions">
+
+                <span class="downloads">128 Downloads</span>
+
+                <a href="#" class="view-btn">View PDF</a>
+
+            </div>
+
+        </div>
+
+        <div class="resource-card">
+
+            <div class="resource-info">
+
+                <h3>Java Programming</h3>
+
+                <p><strong>Semester:</strong> 4</p>
+
+                <p><strong>Type:</strong> PYQ</p>
+
+                <p><strong>Uploaded By:</strong> Priya Shah</p>
+
+                <p><strong>Pages:</strong> 32</p>
+
+                <p><strong>Description:</strong> Unit 1 to Unit 5 previous year important questions.</p>
+
+            </div>
+
+            <div class="resource-actions">
+
+                <span class="downloads">128 Downloads</span>
+
+                <a href="#" class="view-btn">View PDF</a>
+
+            </div>
+
+        </div>
+
+        <div class="resource-card">
+
+            <div class="resource-info">
+
+                <h3>Computer Networks</h3>
+
+                <p><strong>Semester:</strong> 5</p>
+
+                <p><strong>Type:</strong> Practice Paper</p>
+
+                <p><strong>Uploaded By:</strong> Saumya Gaikwad</p>
+
+                <p><strong>Pages:</strong> 25</p>
+
+                <p><strong>Description:</strong> Practice paper from our college teachers.</p>
+
+            </div>
+
+            <div class="resource-actions">
+
+                <span class="downloads">15 Downloads</span>
+
+                <a href="#" class="view-btn">View PDF</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="popular">
+
+        <h2>Most Downloaded Resources</h2>
+
+        <div class="popular-grid">
+
+            <div class="popular-card">
+                <h3>DBMS Notes</h3>
+                <p>1,245 Downloads</p>
+            </div>
+
+            <div class="popular-card">
+                <h3>Python PYQs</h3>
+                <p>978 Downloads</p>
+            </div>
+
+            <div class="popular-card">
+                <h3>Operating Systems</h3>
+                <p>865 Downloads</p>
+            </div>
+
+        </div>
+
+    </section>
+
+        <section class="pagination">
+
+        <a href="#">Previous</a>
+
+        <a href="#" class="active">1</a>
+
+        <a href="#">2</a>
+
+        <a href="#">3</a>
+
+        <a href="#">Next</a>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-content">
+
+        <div>
+
+            <h2>ReviShare</h2>
+
+            <p>
+                Share notes, previous year papers and study resources
+                with your college community.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="/">Home</a>
+            <a href="/browse">Browse</a>
+            <a href="/upload">Upload</a>
+            <a href="/about">About</a>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 ReviShare. All Rights Reserved.
+    </p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
